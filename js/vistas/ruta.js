@@ -138,7 +138,7 @@ export function renderRuta({ id }) {
           const h = herramientaDe(x.id);
           const st = estadoHerramienta(h);
           return `
-            <li class="paso complementario ${st?.hecho ? 'completo' : 'pendiente'}">
+            <li class="paso complementario ${st ? (st.hecho ? 'completo' : 'pendiente') : 'herramienta'}">
               <a class="paso-enlace" href="${h.href}">
                 <span class="paso-num" aria-hidden="true">+</span>
                 <span class="paso-texto">
@@ -146,7 +146,7 @@ export function renderRuta({ id }) {
                   ${x.nota ? `<span class="paso-nota">${esc(x.nota)}</span>` : ''}
                   ${st?.hecho ? `<span class="paso-desc">${esc(st.texto)}</span>` : ''}
                 </span>
-                <span class="estado estado-${st?.hecho ? 'completo' : 'pendiente'}">${icono(st?.hecho ? 'completo' : 'pendiente')} ${st?.hecho ? 'En curso' : 'Pendiente'}</span>
+                ${st ? `<span class="estado estado-${st.hecho ? 'completo' : 'pendiente'}">${icono(st.hecho ? 'completo' : 'pendiente')} ${st.hecho ? 'En curso' : 'Pendiente'}</span>` : `<span class="estado estado-abrir">${icono('adelante')} Abrir</span>`}
               </a>
             </li>`;
         }).join('')}</ol>` : ''}

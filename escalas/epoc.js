@@ -1,3 +1,4 @@
+import { pesoKg } from './_comun.js';
 // Clasificaciones de la EPOC: grado GOLD de obstrucción, grupo GOLD A-B-E (criterios de 2026-2027),
 // registro del CAAT/CAT, índice BODE y gravedad de la exacerbación (propuesta de Roma).
 // Criterios publicados con redacción propia de Huella. Versión 2.17.0.
@@ -317,16 +318,18 @@ export const bode = {
       id: 'imc', escala: 'caminata6', titulo: 'IMC con la talla y el peso de la caminata',
       disponible: (res) => {
         const t = Number(res.respuestas?.talla);
-        const p = Number(res.respuestas?.peso);
+        const p = pesoKg(res.respuestas, 'peso');
         return t > 0 && p > 0 ? true : 'La caminata guardada no tiene talla y peso.';
       },
       describir: (res) => {
         const t = Number(res.respuestas.talla) / 100;
-        return `IMC ${fmt(Number(res.respuestas.peso) / (t * t))} kg/m² (${res.respuestas.peso} kg, ${res.respuestas.talla} cm)`;
+        const p = pesoKg(res.respuestas, 'peso');
+        const lb = res.respuestas.peso_u === 'lb' ? ` = ${res.respuestas.peso} lb` : '';
+        return `IMC ${fmt(p / (t * t))} kg/m² (${fmt(p)} kg${lb}, ${res.respuestas.talla} cm)`;
       },
       aplicar: (res) => {
         const t = Number(res.respuestas.talla) / 100;
-        return { imc: fmt(Number(res.respuestas.peso) / (t * t)) };
+        return { imc: fmt(pesoKg(res.respuestas, 'peso') / (t * t)) };
       },
       campos: ['imc'],
     },

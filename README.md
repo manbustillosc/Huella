@@ -235,6 +235,13 @@ Cada instrumento pertenece a una de seis clases que se distinguen por color y fo
 - **VPO:** se cita la reafirmación de septiembre de 2026 de la guía AHA/ACC (mismas recomendaciones que la de 2024) y se listan las guías internacionales citadas.
 - **DXA:** los sitios centrales que el informe declara no interpretables no entran en la categoría densitométrica y se muestran como dato adicional.
 
+## Versión 2.18.0: cronómetro y libras a kilos
+
+- **Cronómetro** (Calculadoras y ruta de Fragilidad y movilidad): cronómetro con vueltas y cuenta regresiva de 30 s, 1, 2 y 6 minutos o a la medida, con aviso por sonido (y vibración en Android) al terminar y, si se elige, cada minuto. Mide con marcas de tiempo, así que sigue exacto aunque cambies de pantalla, y pide mantener la pantalla encendida mientras corre.
+- **Botón «Cronómetro» junto a los campos de tiempo** del TUG, la velocidad de marcha, el SPPB, las cinco levantadas, el apoyo en un pie y los demás campos en segundos: mide y, con «Usar este tiempo», escribe el resultado con los decimales del campo.
+- **Libras y kilos** (Conversión de unidades): libras y onzas a kilos y kilos a libras, con tabla rápida. Los campos de peso de Cockcroft-Gault, CKD-EPI, FRAIL, Fried y la caminata de 6 minutos aceptan **lb**; Huella convierte a kg (1 lb = 0.45359237 kg, redondeado a 0.1 kg) y guarda lo que se escribió.
+- Pruebas en `tests/fase22-cronometro-peso.test.mjs`.
+
 ## Versión 2.17.0: clasificaciones de la EPOC
 
 - La sección pasa a llamarse **«Disnea y EPOC»** y suma cinco instrumentos:

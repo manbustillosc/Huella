@@ -7,6 +7,7 @@ import {
 
 const fmtNum = fmtConv;
 import { $, esc, icono } from '../ui.js';
+import { KG_POR_LB, lbAKgExacto, kgALbOz } from '../../escalas/_comun.js';
 
 const numero = (v) => {
   const t = String(v ?? '').trim();
@@ -19,6 +20,7 @@ const lista = (pares) => `<dl class="conversiones">${pares.map(([t, v]) => `<div
 
 const SECCIONES = [
   ['lineales', 'Masa, volumen, concentración y más'],
+  ['peso', 'Libras y kilos'],
   ['dosis', 'Dosis y goteo'],
   ['electrolitos', 'Electrolitos'],
   ['laboratorio', 'Laboratorio'],
@@ -171,10 +173,44 @@ function panelGlucemia() {
     </section>`;
 }
 
+function panelPeso() {
+  const filasLb = [];
+  for (let lb = 80; lb <= 300; lb += 10) filasLb.push(`<tr><th scope="row">${lb}</th><td class="num-col">${(lb * KG_POR_LB).toFixed(1)}</td></tr>`);
+  const filasKg = [];
+  for (let kg = 35; kg <= 135; kg += 5) filasKg.push(`<tr><th scope="row">${kg}</th><td class="num-col">${(kg / KG_POR_LB).toFixed(1)}</td></tr>`);
+  return `
+    <section class="tarjeta conv" aria-labelledby="t-peso">
+      <h2 class="titulo-tarjeta" id="t-peso">Libras y kilos</h2>
+      <p class="discreto">Escribe en cualquiera de los campos y Huella calcula el otro. Las onzas son opcionales.</p>
+      <div class="campos campos-conv campos-peso">
+        ${entrada('v-lb', 'Libras (lb)', '150')}
+        ${entrada('v-oz', 'Onzas (oz), opcional', '')}
+        ${entrada('v-kg', 'Kilos (kg)', '')}
+      </div>
+      <p class="aviso-inline" id="e-peso" role="status" hidden></p>
+      <p class="resultado-a1c" id="s-peso" aria-live="polite"></p>
+    </section>
+    <section class="tarjeta" aria-labelledby="t-tabla-peso">
+      <h2 class="titulo-tarjeta" id="t-tabla-peso">Tabla rápida</h2>
+      <div class="tablas-peso">
+        <div class="tabla-envoltura"><table class="tabla">
+          <thead><tr><th scope="col">lb</th><th scope="col" class="num-col">kg</th></tr></thead>
+          <tbody>${filasLb.join('')}</tbody>
+        </table></div>
+        <div class="tabla-envoltura"><table class="tabla">
+          <thead><tr><th scope="col">kg</th><th scope="col" class="num-col">lb</th></tr></thead>
+          <tbody>${filasKg.join('')}</tbody>
+        </table></div>
+      </div>
+      <p class="discreto">1 lb = 0.45359237 kg (equivalencia exacta) · 1 kg ≈ 2.2046 lb · 1 lb = 16 oz.</p>
+      <p class="nota-seguridad">${icono('info')} <span>En las escalas que piden el peso (Cockcroft-Gault, CKD-EPI, FRAIL, Fried y la caminata de 6 minutos) puedes elegir «lb» junto al campo: Huella lo convierte a kilos y guarda lo que escribiste.</span></p>
+    </section>`;
+}
+
 export const PESTANAS_UNIDADES = SECCIONES.map(([id]) => id);
 
 export function renderUnidades({ pestana }) {
-  const panel = { lineales: panelLineales, dosis: panelDosis, electrolitos: panelElectrolitos, laboratorio: panelLaboratorio, glucemia: panelGlucemia }[pestana]();
+  const panel = { lineales: panelLineales, peso: panelPeso, dosis: panelDosis, electrolitos: panelElectrolitos, laboratorio: panelLaboratorio, glucemia: panelGlucemia }[pestana]();
   return `
     <section class="vista unidades">
       <a class="migas" href="#/d/calculadoras">${icono('atras')} Calculadoras</a>
@@ -271,6 +307,43 @@ export function montarUnidades({ pestana }) {
       else escribir('v-bun', v('v-urea') == null ? null : ureaABun(v('v-urea')));
     });
     escribir('v-urea', bunAUrea(20));
+  }
+
+  if (pestana === 'peso') {
+    const error = (msg) => { const e = $('#e-peso'); e.hidden = !msg; e.textContent = msg || ''; };
+    const salida = (kg, lbTotal) => {
+      const { lb, oz } = kgALbOz(kg);
+      $('#s-peso').innerHTML = kg == null ? '' : `<strong>${esc(fmtNum(Math.round(lbTotal * 100) / 100))} lb = ${esc(String(Math.round(kg * 100) / 100))} kg</strong> <span class="discreto">(${esc(String(lb))} lb ${esc(String(oz))} oz)</span>`;
+    };
+    const desdeLibras = () => {
+      const tLb = String($('#v-lb').value).trim();
+      const tOz = String($('#v-oz').value).trim();
+      const lb = numero(tLb) ?? (tLb === '' ? 0 : null);
+      const oz = numero(tOz) ?? (tOz === '' ? 0 : null);
+      if (lb == null || oz == null || lb < 0 || oz < 0) { error('Escribe solo números positivos.'); $('#v-kg').value = ''; salida(null); return; }
+      if (oz >= 16) { error('Las onzas van de 0 a 15.9; 16 onzas son 1 libra.'); $('#v-kg').value = ''; salida(null); return; }
+      error('');
+      if (tLb === '' && tOz === '') { $('#v-kg').value = ''; salida(null); return; }
+      const lbTotal = lb + oz / 16;
+      const kg = lbAKgExacto(lbTotal);
+      $('#v-kg').value = String(Math.round(kg * 100) / 100);
+      salida(kg, lbTotal);
+    };
+    const desdeKilos = () => {
+      const t = String($('#v-kg').value).trim();
+      const kg = numero(t);
+      if (t === '') { $('#v-lb').value = ''; $('#v-oz').value = ''; error(''); salida(null); return; }
+      if (kg == null || kg < 0) { error('Escribe solo números positivos.'); salida(null); return; }
+      error('');
+      const lbTotal = kg / KG_POR_LB;
+      $('#v-lb').value = fmtNum(Math.round(lbTotal * 10) / 10);
+      $('#v-oz').value = '';
+      salida(kg, lbTotal);
+    };
+    $('#v-lb').addEventListener('input', desdeLibras);
+    $('#v-oz').addEventListener('input', desdeLibras);
+    $('#v-kg').addEventListener('input', desdeKilos);
+    desdeLibras();
   }
 
   if (pestana === 'glucemia') {

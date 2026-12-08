@@ -1,6 +1,6 @@
 // Desempeño físico (versión 2.11): cinco levantadas de la silla, caminata de 6 minutos, caminata de 400 m,
 // apoyo en un pie y alcance funcional. Pruebas sin titular de derechos; puntos de corte de las fuentes citadas.
-import { SUG } from './_comun.js';
+import { SUG, unidadesPeso } from './_comun.js';
 import { puntosSilla } from './sppb.js';
 import { REF_ICOPE } from './icope.js';
 
@@ -192,7 +192,7 @@ export const caminata6 = {
     SEXO,
     EDAD,
     { id: 'talla', tipo: 'numero', texto: 'Talla', unidad: 'cm', min: 100, max: 220, decimales: 1 },
-    { id: 'peso', tipo: 'numero', texto: 'Peso', unidad: 'kg', min: 25, max: 250, decimales: 1 },
+    { id: 'peso', tipo: 'numero', texto: 'Peso', unidades: unidadesPeso(25, 250), decimales: 1 },
     { id: 'distancia', tipo: 'numero', texto: 'Distancia recorrida en 6 minutos', unidad: 'm', min: 0, max: 1000, entero: true },
     {
       id: 'suspendida', texto: '¿Se suspendió antes de los 6 minutos?', textoCorto: 'suspensión', puntua: false, opcional: true,
@@ -310,7 +310,7 @@ export const caminata400 = {
       ],
     },
     { id: 'minutos', tipo: 'numero', texto: 'Tiempo: minutos', unidad: 'min', min: 2, max: 30, entero: true, visibleSi: (r) => r.completa === 0 },
-    { id: 'segundos', tipo: 'numero', texto: 'Tiempo: segundos', unidad: 's', min: 0, max: 59, entero: true, visibleSi: (r) => r.completa === 0 },
+    { id: 'segundos', tipo: 'numero', texto: 'Tiempo: segundos', unidad: 's', min: 0, max: 59, entero: true, cronometro: false, visibleSi: (r) => r.completa === 0 },
     {
       id: 'auxiliar', texto: 'Auxiliar de la marcha', textoCorto: 'auxiliar', puntua: false, opcional: true, visibleSi: (r) => r.completa === 0,
       opciones: [{ texto: 'Ninguno', valor: 0 }, { texto: 'Bastón', valor: 1 }, { texto: 'Otro', valor: 2 }],

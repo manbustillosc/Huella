@@ -23,3 +23,25 @@ export const SUG = {
   nutricion: 'Completar la valoración nutricional: ingesta, pérdida de peso, causas de hiporexia y necesidades de proteína.',
   revisionFarmacos: 'Revisar la medicación, en especial psicofármacos y fármacos con carga anticolinérgica.',
 };
+
+// Peso en kilos o libras. 1 lb = 0.45359237 kg (equivalencia exacta). El valor base de los cálculos es kg,
+// redondeado a 0.1 kg como una báscula; las respuestas guardan lo que se escribió y su unidad.
+export const KG_POR_LB = 0.45359237;
+export const lbAKgExacto = (lb) => lb * KG_POR_LB;
+export const lbAKg = (lb) => Math.round(lb * KG_POR_LB * 10) / 10;
+export function kgALbOz(kg) {
+  if (kg == null || !Number.isFinite(kg)) return { lb: null, oz: null };
+  const totalOz = Math.round((kg / KG_POR_LB) * 16);
+  return { lb: Math.floor(totalOz / 16), oz: totalOz % 16 };
+}
+export const unidadesPeso = (min, max) => [
+  { id: 'kg', etiqueta: 'kg', min, max },
+  { id: 'lb', etiqueta: 'lb', min: Math.floor(min / KG_POR_LB), max: Math.ceil(max / KG_POR_LB), aBase: lbAKg },
+];
+// Peso en kg desde las respuestas guardadas (texto y unidad), o null.
+export function pesoKg(r, id) {
+  const t = String(r?.[id] ?? '').trim().replace(',', '.');
+  const n = Number(t);
+  if (t === '' || !Number.isFinite(n)) return null;
+  return r[`${id}_u`] === 'lb' ? lbAKg(n) : n;
+}

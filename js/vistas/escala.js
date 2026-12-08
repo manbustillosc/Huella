@@ -15,6 +15,7 @@ import {
   ETIQUETA_COPIAR, movimientoReducido, hoyISO, chipTipo, confirmarEnDosToques,
 } from '../ui.js';
 import { pasosConEstado, siguientePendiente, urlPaso, unidadesNucleo } from './rutas-estado.js';
+import { campoCronometrable, botonCronometroCampo, panelCronometroCampo, montarCronometrosCampo } from './cronometro.js';
 import { hojaDe, guardarHoja, quitarHoja, tamanoLegible, TIPOS_HOJA } from '../documentos.js';
 
 /* ---------- Contexto y direcciones ---------- */
@@ -256,7 +257,9 @@ function campoNumero(c, n, r) {
         ${c.unidades
           ? `<select id="u-${c.id}" name="${c.id}_u" aria-label="Unidad">${c.unidades.map((x) => `<option value="${x.id}"${x === u ? ' selected' : ''}>${esc(x.etiqueta)}</option>`).join('')}</select>`
           : `<span class="unidad">${esc(c.unidad || '')}</span>`}
+        ${campoCronometrable(c) ? botonCronometroCampo(c) : ''}
       </div>
+      ${campoCronometrable(c) ? panelCronometroCampo(c) : ''}
       <p class="error-campo" id="e-${c.id}" role="alert" hidden></p>
       ${notaVinculo(c, r)}
     </div>`;
@@ -564,6 +567,7 @@ export function montarEscala(params, rerender) {
     actualizar();
   });
   form.addEventListener('submit', (ev) => ev.preventDefault());
+  montarCronometrosCampo(form, e.campos);
 
   const mostrarErrorFechas = () => {
     const msg = errorFechas(r);

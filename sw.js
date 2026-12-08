@@ -1,6 +1,6 @@
 // Service worker: guarda la app en el dispositivo para que funcione sin conexión.
 // Al cambiar cualquier archivo, sube VERSION para que los celulares descarguen la nueva versión.
-const VERSION = 'huella-2.17.0';
+const VERSION = 'huella-2.18.0';
 
 const ARCHIVOS = [
   './',
@@ -13,10 +13,12 @@ const ARCHIVOS = [
   './js/medicacion.js',
   './js/infusiones.js',
   './js/unidades.js',
+  './js/cronometro.js',
   './js/herramientas.js',
   './js/vistas/medicacion.js',
   './js/vistas/infusiones.js',
   './js/vistas/unidades.js',
+  './js/vistas/cronometro.js',
   './js/vpo.js',
   './js/vistas/vpo.js',
   './js/icope.js',

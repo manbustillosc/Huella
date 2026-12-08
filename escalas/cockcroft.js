@@ -1,3 +1,4 @@
+import { unidadesPeso } from './_comun.js';
 import { UNIDADES_CREATININA } from './ckdepi.js';
 import { mostrarSinCruzar } from '../js/motor.js';
 
@@ -78,7 +79,7 @@ export default {
     { id: 'edad', tipo: 'numero', texto: 'Edad', unidad: 'años', min: 18, max: 120, entero: true, prefill: 'edad' },
     { id: 'sexo', texto: 'Sexo', textoCorto: 'sexo', puntua: false, prefill: 'sexo', opciones: [{ texto: 'Mujer', valor: 1, clave: 'mujer' }, { texto: 'Hombre', valor: 0, clave: 'hombre' }] },
     { id: 'creatinina', tipo: 'numero', texto: 'Creatinina sérica', unidades: UNIDADES_CREATININA, decimales: 2 },
-    { id: 'peso', tipo: 'numero', texto: 'Peso real', unidad: 'kg', min: 20, max: 300, decimales: 1 },
+    { id: 'peso', tipo: 'numero', texto: 'Peso real', unidades: unidadesPeso(20, 300), decimales: 1 },
     { id: 'talla', tipo: 'numero', texto: 'Talla (para peso ideal y ajustado)', unidad: 'cm', min: 100, max: 230, decimales: 0, opcional: true },
     { id: 'peso_uso', texto: 'Peso para el cálculo', textoCorto: 'peso usado', puntua: false, opciones: PESOS },
   ],

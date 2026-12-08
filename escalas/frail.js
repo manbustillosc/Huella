@@ -1,4 +1,4 @@
-import { REF_INGER_2022, NOTA_INGER, SUG } from './_comun.js';
+import { REF_INGER_2022, NOTA_INGER, SUG, unidadesPeso, pesoKg } from './_comun.js';
 
 const ENFERMEDADES = [
   { id: 'hta', texto: 'Hipertensión arterial sistémica' },
@@ -15,9 +15,9 @@ const ENFERMEDADES = [
 ];
 
 const pesoValido = (r) => {
-  const a = Number(String(r.peso_actual ?? '').replace(',', '.'));
-  const p = Number(String(r.peso_previo ?? '').replace(',', '.'));
-  return a >= 20 && a <= 300 && p >= 20 && p <= 300;
+  const a = pesoKg(r, 'peso_actual');
+  const p = pesoKg(r, 'peso_previo');
+  return a != null && p != null && a >= 20 && a <= 300 && p >= 20 && p <= 300;
 };
 
 export default {
@@ -66,8 +66,8 @@ export default {
       ayuda: 'Puntúa 1 si tiene 5 o más de las 11. Si no tiene ninguna, marca «Ninguno de los anteriores».',
       opciones: ENFERMEDADES,
     },
-    { id: 'peso_actual', tipo: 'numero', texto: 'Peso actual', unidad: 'kg', min: 20, max: 300, decimales: 1, opcional: true },
-    { id: 'peso_previo', tipo: 'numero', texto: 'Peso hace un año', unidad: 'kg', min: 20, max: 300, decimales: 1, opcional: true },
+    { id: 'peso_actual', tipo: 'numero', texto: 'Peso actual', unidades: unidadesPeso(20, 300), decimales: 1, opcional: true },
+    { id: 'peso_previo', tipo: 'numero', texto: 'Peso hace un año', unidades: unidadesPeso(20, 300), decimales: 1, opcional: true },
     {
       id: 'perdida', texto: 'Si no se conocen ambos pesos: ¿perdió 5 % o más de su peso en el último año?', textoCorto: 'pérdida de peso',
       visibleSi: (r) => !pesoValido(r),

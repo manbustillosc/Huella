@@ -1,3 +1,4 @@
+import { unidadesPeso } from './_comun.js';
 import { mostrarSinCruzar } from '../js/motor.js';
 
 // CKD-EPI 2021 (creatinina), sin coeficiente racial. Inker LA et al., N Engl J Med 2021.
@@ -92,7 +93,7 @@ export default {
     { id: 'creatinina', tipo: 'numero', texto: 'Creatinina sérica', unidades: UNIDADES_CREATININA, decimales: 2 },
     { id: 'edad', tipo: 'numero', texto: 'Edad', unidad: 'años', min: 18, max: 120, entero: true, prefill: 'edad' },
     { id: 'sexo', texto: 'Sexo', textoCorto: 'sexo', puntua: false, prefill: 'sexo', opciones: [{ texto: 'Mujer', valor: 1, clave: 'mujer' }, { texto: 'Hombre', valor: 0, clave: 'hombre' }] },
-    { id: 'peso', tipo: 'numero', texto: 'Peso (opcional)', unidad: 'kg', min: 20, max: 300, decimales: 1, opcional: true },
+    { id: 'peso', tipo: 'numero', texto: 'Peso (opcional)', unidades: unidadesPeso(20, 300), decimales: 1, opcional: true },
     { id: 'talla', tipo: 'numero', texto: 'Talla (opcional)', unidad: 'cm', min: 100, max: 230, decimales: 0, opcional: true },
   ],
   bandas: G,

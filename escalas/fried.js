@@ -1,6 +1,6 @@
 // Fenotipo de fragilidad de Fried (Cardiovascular Health Study, 2001). Con componentes sin dato no se simula
 // la clasificación: solo se asigna si es la misma con cualquier valor de los componentes faltantes.
-import { SUG } from './_comun.js';
+import { SUG, unidadesPeso } from './_comun.js';
 import { fmt, mostrarSinCruzar } from '../js/motor.js';
 
 const FRECUENCIA_CESD = [
@@ -111,7 +111,7 @@ export default {
       opciones: [{ texto: 'Medida con dinamómetro', valor: 1, clave: 'si' }, { texto: 'No medida', valor: null, clave: 'sin' }],
     },
     { id: 'fuerza', tipo: 'numero', texto: 'Fuerza de prensión, mano dominante', unidad: 'kg', min: 0, max: 100, decimales: 1, visibleSi: (r) => r.fuerza_estado === 0 },
-    { id: 'peso_kg', tipo: 'numero', texto: 'Peso actual (para el IMC)', unidad: 'kg', min: 20, max: 300, decimales: 1, visibleSi: (r) => r.fuerza_estado === 0 },
+    { id: 'peso_kg', tipo: 'numero', texto: 'Peso actual (para el IMC)', unidades: unidadesPeso(20, 300), decimales: 1, visibleSi: (r) => r.fuerza_estado === 0 },
     {
       id: 'marcha_estado', texto: '4. Tiempo de marcha en 15 pies (4.57 m) a paso habitual', textoCorto: 'marcha', puntua: false,
       ayuda: 'Se permiten auxiliares de la marcha. Otra distancia (4 o 6 m) no es el método de Fried: márcala como no medida.',

@@ -201,6 +201,7 @@ export const RUTAS = [
       { id: 'g8', nota: 'En personas con cáncer: indica si hace falta una valoración geriátrica integral (registro del total).' },
       { id: 'lsa', nota: 'Espacio de vida: hasta dónde se mueve, con qué frecuencia y con cuánta ayuda.' },
     ],
+    herramientas: [{ id: 'cronometro', nota: 'Para el TUG, la marcha, las levantadas y la caminata de 6 minutos (cuenta regresiva con aviso cada minuto).' }],
   },
   {
     id: 'preqx', nombre: 'Valoración prequirúrgica', icono: 'prequirurgica',
@@ -277,6 +278,8 @@ export const RUTAS = [
       { id: 'infusiones', nota: 'Velocidad de la bomba para la dosis que quieres, dosis de una velocidad, ajuste, titulación y bolos.' },
       { id: 'unidades', nota: 'Conversión de masa, volumen, concentración, dosis, goteo, electrolitos y laboratorio.' },
       { id: 'glucemia', nota: 'HbA1c a glucosa promedio estimada (ADAG), HbA1c en % y mmol/mol, y GMI del monitor continuo.' },
+      { id: 'peso', nota: 'Libras a kilos y kilos a libras, con tabla rápida.' },
+      { id: 'cronometro', nota: 'Cronómetro con vueltas y cuenta regresiva para las pruebas de desempeño físico.' },
     ],
   },
 ];

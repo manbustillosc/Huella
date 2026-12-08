@@ -129,7 +129,7 @@ export function renderInicio() {
           ${calculadoras ? tarjetaRuta(calculadoras) : ''}
           ${HERRAMIENTAS.map((h) => `
             <a class="tarjeta-ruta" href="${esc(h.href)}">
-              <span class="ico-ruta">${icono(h.dominio)}</span>
+              <span class="ico-ruta">${icono(h.icono || h.dominio)}</span>
               <span class="ruta-texto"><span class="ruta-nombre">${esc(h.corto)}</span><span class="ruta-desc">${esc(h.descripcion)}</span></span>
             </a>`).join('')}
           <a class="tarjeta-ruta" href="#/catalogo">

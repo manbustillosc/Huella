@@ -6,6 +6,7 @@ import { $, esc, icono, aviso, avisoGuardado, botonEstrella, nombreCorto, cuenta
 import { renderMedicacion, montarMedicacion } from './vistas/medicacion.js';
 import { renderInfusiones, montarInfusiones, PESTANAS_INFUSION } from './vistas/infusiones.js';
 import { renderUnidades, montarUnidades, PESTANAS_UNIDADES } from './vistas/unidades.js';
+import { renderCronometro, montarCronometro, PESTANAS_CRONO } from './vistas/cronometro.js';
 import { renderVpo, montarVpo, PESTANAS_VPO } from './vistas/vpo.js';
 import { renderIcope, montarIcope, PESTANAS_ICOPE } from './vistas/icope.js';
 import { renderInicio, montarInicio, renderDominio, renderFavoritas } from './vistas/inicio.js';
@@ -51,6 +52,7 @@ function ruta() {
   if (a === 'medicacion') return { vista: 'medicacion', pestana: ['medicamentos', 'stopp', 'beers', 'resumen'].includes(b) ? b : 'medicamentos' };
   if (a === 'infusiones') return { vista: 'infusiones', pestana: PESTANAS_INFUSION.some(([id]) => id === b) ? b : 'calcular', farmaco: c || null };
   if (a === 'unidades') return { vista: 'unidades', pestana: PESTANAS_UNIDADES.includes(b) ? b : 'lineales' };
+  if (a === 'cronometro') return { vista: 'cronometro', pestana: PESTANAS_CRONO.includes(b) ? b : 'cronometro' };
   if (a === 'vpo') return { vista: 'vpo', pestana: PESTANAS_VPO.includes(b) ? b : 'lista' };
   if (a === 'valoracion') return { vista: 'valoracion' };
   if (a === 'plan') return { vista: 'plan' };
@@ -87,6 +89,7 @@ function render() {
       medicacion: renderMedicacion,
       infusiones: renderInfusiones,
       unidades: renderUnidades,
+      cronometro: renderCronometro,
       vpo: renderVpo,
       icope: renderIcope,
       favoritas: renderFavoritas,
@@ -121,6 +124,7 @@ function montar(r) {
   if (r.vista === 'medicacion') montarMedicacion(r, render, navegacion);
   if (r.vista === 'infusiones') montarInfusiones(r);
   if (r.vista === 'unidades') montarUnidades(r);
+  if (r.vista === 'cronometro') montarCronometro(r);
   if (r.vista === 'vpo') montarVpo(r);
   if (r.vista === 'icope') montarIcope(r, render, navegacion);
   if (r.vista === 'acerca') montarAcerca(() => { aplicarTema(); navegacion(); }, navegacion);
@@ -138,7 +142,8 @@ function titulo(r) {
   if (r.vista === 'valoracion') return `Valoración · ${base}`;
   if (r.vista === 'medicacion') return `Revisión de medicamentos · ${base}`;
   if (r.vista === 'infusiones') return `Infusiones · ${base}`;
-  if (r.vista === 'unidades') return `Conversión de unidades · ${base}`;
+  if (r.vista === 'unidades') return `${r.pestana === 'peso' ? 'Libras y kilos' : 'Conversión de unidades'} · ${base}`;
+  if (r.vista === 'cronometro') return `Cronómetro · ${base}`;
   if (r.vista === 'vpo') return `Valoración preoperatoria · ${base}`;
   if (r.vista === 'icope') return `Valoración ICOPE · ${base}`;
   if (r.vista === 'favoritas') return `Favoritas · ${base}`;
@@ -215,7 +220,8 @@ function renderNavegacion(r) {
   if (r.vista === 'valoracion') tituloBarra = 'Valoración';
   if (r.vista === 'medicacion') { tituloBarra = 'Medicamentos'; atras = '#/d/polifarmacia'; }
   if (r.vista === 'infusiones') { tituloBarra = 'Infusiones'; atras = '#/d/calculadoras'; }
-  if (r.vista === 'unidades') { tituloBarra = 'Conversión de unidades'; atras = '#/d/calculadoras'; }
+  if (r.vista === 'unidades') { tituloBarra = r.pestana === 'peso' ? 'Libras y kilos' : 'Conversión de unidades'; atras = '#/d/calculadoras'; }
+  if (r.vista === 'cronometro') { tituloBarra = 'Cronómetro'; atras = '#/d/calculadoras'; }
   if (r.vista === 'vpo') { tituloBarra = 'VPO'; atras = '#/r/preqx'; }
   if (r.vista === 'icope') tituloBarra = 'ICOPE';
   if (r.vista === 'favoritas') tituloBarra = 'Favoritas';
@@ -239,12 +245,12 @@ function renderNavegacion(r) {
     : `<a class="btn-icono" href="${atras}" aria-label="Regresar">${icono('atras')}</a>
        <span class="barra-titulo">${esc(tituloBarra)}</span>
        ${almacen.estadoGuardado().estado === 'guardado' ? '' : senalGuardado('barra')}
-       ${esEscala ? botonEstrella(r.id) : ['medicacion', 'infusiones', 'unidades', 'vpo'].includes(r.vista) ? botonEstrella(r.vista === 'unidades' && r.pestana === 'glucemia' ? 'glucemia' : r.vista) : ''}`;
+       ${esEscala ? botonEstrella(r.id) : ['medicacion', 'infusiones', 'unidades', 'vpo', 'cronometro'].includes(r.vista) ? botonEstrella(r.vista === 'unidades' && ['glucemia', 'peso'].includes(r.pestana) ? r.pestana : r.vista) : ''}`;
 
   const tab = (href, ico, texto, activo, extra = '') =>
     `<a href="${href}"${activo ? ' class="activo" aria-current="page"' : ''}>${icono(ico)}<span>${texto}</span>${extra}</a>`;
   $('#pestanas').innerHTML = `
-    ${tab('#/', 'inicio', 'Inicio', ['inicio', 'dominio', 'escala', 'resultado', 'acerca', 'ruta', 'medicacion', 'infusiones', 'unidades', 'vpo', 'icope', 'favoritas', 'catalogo', 'pendientes'].includes(r.vista))}
+    ${tab('#/', 'inicio', 'Inicio', ['inicio', 'dominio', 'escala', 'resultado', 'acerca', 'ruta', 'medicacion', 'infusiones', 'unidades', 'cronometro', 'vpo', 'icope', 'favoritas', 'catalogo', 'pendientes'].includes(r.vista))}
     ${tab('#/valoracion', 'valoracion', 'Valoración', r.vista === 'valoracion', nVal ? `<span class="insignia">${nVal}</span>` : '')}
     ${tab('#/plan', 'plan', 'Plan', ['plan', 'seguimiento'].includes(r.vista))}
     ${tab('#/informe', 'documento', 'Informes', r.vista === 'informe')}`;
